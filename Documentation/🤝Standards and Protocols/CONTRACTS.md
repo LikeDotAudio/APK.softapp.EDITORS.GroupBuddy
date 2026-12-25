@@ -87,3 +87,22 @@ The copies are generated. Do not edit them here. The source is `shared/` in the 
 ## Launcher entry and tests
 
 `display.json` names the launcher entry. `npm test` runs `node --test` (`package.json`).
+
+## Audit additions
+
+| Item | Content | Kept at |
+|---|---|---|
+| Block | `{type: 'group_containment', id: group_<name in lower case>, name, nextId, groups[]}` | `js/groupModel.js:46` |
+| Classifications, line styles | `Campus, Building, Room, Zone, Rack, Bay, Sub-System, Boundary`; `solid, dashed, dotted` | `js/groupApp.js:10` |
+| Save meta | `{blockName, filename: group_<name>}` | `js/groupHost.js:11` |
+| Open rule | a `.json` without a `groups` list is refused (`bad_input`) | `js/groupApp.js:88` |
+| Table id, global | `groupbuddy-groups`; `window.groupApp` | `js/groupApp.js:21`, `js/groupApp.js:238` |
+| IFC class by word | Campus or Site: `IfcSite`; Building: `IfcBuilding` + storey; Room or Space: `IfcSpace`; Rack or Bay: `IfcElementAssembly`; other, or a place IFC does not allow: `IfcGroup` | `js/groupIfc.js:41` |
+| IFC sets | `APK_GroupContainment {BlockId, NextId}`; `APK_Group {GroupId, ParentId, Classification, Colour, LineStyle, Padding}` | `js/groupIfc.js:133`, `js/groupIfc.js:165` |
+| Foreign IFC | without `APK_Group`, every site, building, space, assembly and group is read; the parent comes from the relationships | `js/groupIfc.js:236` |
+
+## Audit coverage
+
+Read in full: `js/groupApp.js`, `js/groupHost.js`, `js/groupModel.js`, `js/groupIfc.js` (long lines cut), `display.json`.
+Read in part: `index.html` (ids and script tags).
+Not read: `css/theme.css`, `package.json`, `README.md`, `scripts/vendor-ifc.mjs` (same bytes, read in EDITORS.AdapterBuddy), `tests/`, `vendor/`.
